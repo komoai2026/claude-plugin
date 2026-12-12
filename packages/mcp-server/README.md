@@ -34,6 +34,8 @@ On macOS GUI clients, `npx` may not be on the app's PATH even when it works in T
 
 `kolmopdf_parse_pdf`, `kolmopdf_translate_pdf`, `kolmopdf_convert_markdown`, `kolmopdf_estimate_cost`, `kolmopdf_check_balance`, `kolmopdf_get_task_status`.
 
+For parsing, translation and conversion, pass the same `upload_id` (UUID) to resume an interrupted submission with identical inputs. After acceptance, query `kolmopdf_get_task_status` with the returned `task_id`.
+
 ## License
 
 MIT

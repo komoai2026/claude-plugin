@@ -1,9 +1,7 @@
 /**
  * Environment-variable loader for the KolmoPDF MCP server.
  *
- * Per DEVELOPMENT.md §4 and §5.2, the API key is NOT validated at startup —
- * it is read lazily so the server can boot in offline / no-key environments.
- * The first authenticated tool call surfaces a missing key as an MCP error.
+ * Read the API key on the first authenticated call so offline clients can list tools.
  */
 
 import { homedir } from "node:os";
@@ -62,7 +60,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): KolmoPdfConfig
   };
 }
 
-/** Mask an API key for display: first 6 + "***" + last 4 (DEVELOPMENT.md §5.8). */
+/** Mask an API key for display: first 6 + "***" + last 4. */
 export function maskApiKey(apiKey: string): string {
   if (apiKey.length <= 10) return "***";
   return `${apiKey.slice(0, 6)}***${apiKey.slice(-4)}`;

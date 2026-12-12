@@ -37,6 +37,12 @@ export interface PollContext {
   progress?: ProgressReporter;
 }
 
+function pollingTimeout(taskId: string) {
+  return new KolmoPdfError("client_polling_timeout", {
+    message: `Stopped waiting for task_id=${taskId}. Check its status before resubmitting.`,
+  });
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -112,7 +118,7 @@ async function waitViaSse(ctx: PollContext, deadline: number): Promise<StatusRes
     };
 
     while (!timeout.aborted) {
-      if (parent?.aborted === true) throw new KolmoPdfError("client_polling_timeout");
+      if (parent?.aborted === true) throw pollingTimeout(taskId);
       const { done, value } = await reader.read();
       if (done) {
         buf += decoder.decode();
@@ -167,11 +173,8 @@ export async function pollUntilComplete(ctx: PollContext): Promise<StatusResult>
   }
 
   while (true) {
-    if (options.signal?.aborted === true) {
-      throw new KolmoPdfError("client_polling_timeout");
-    }
-    if (Date.now() > deadline) {
-      throw new KolmoPdfError("client_polling_timeout");
+    if (options.signal?.aborted || Date.now() > deadline) {
+      throw pollingTimeout(taskId);
     }
 
     const result = await fetchStatusWithRetry(client, taskId);

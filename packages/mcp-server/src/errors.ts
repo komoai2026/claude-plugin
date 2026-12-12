@@ -1,8 +1,5 @@
 /**
  * Unified KolmoPDF error model and MCP error-result formatting.
- *
- * Implements the error-code mapping table in DEVELOPMENT.md §8 and the
- * MCP tool error envelope in §5.13.
  */
 
 export type ErrorSource = "api" | "client";
@@ -17,7 +14,7 @@ export interface ErrorSpec {
   source: ErrorSource;
 }
 
-/** Canonical mapping of every error_code we may surface (DEVELOPMENT.md §8). */
+/** Canonical mapping of every error_code we may surface. */
 export const ERROR_SPECS: Record<string, ErrorSpec> = {
   // --- API codes ---
   invalid_api_key: {
@@ -201,7 +198,7 @@ export class KolmoPdfError extends Error {
   }
 }
 
-/** Shape of the JSON payload embedded in an MCP error result (DEVELOPMENT.md §5.13). */
+/** Shape of the JSON payload embedded in an MCP error result. */
 export interface McpErrorPayload {
   error_code: string;
   message: string;
@@ -241,7 +238,7 @@ export function toMcpErrorResult(err: unknown): McpErrorResult {
   };
 }
 
-/** Whether an API failure with this code is auto-refunded server-side (§8). */
+/** Whether an API failure with this code is auto-refunded server-side. */
 export function isAutoRefunded(errorCode: string): boolean {
   return (
     errorCode === "task_creation_failed" ||

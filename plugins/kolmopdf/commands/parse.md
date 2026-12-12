@@ -1,6 +1,6 @@
 ---
 description: Parse a PDF to Markdown via KolmoPDF (handles formulas, tables, multi-column).
-argument-hint: <file-path> [--translate] [--target-lang zh|en|ja|ko|fr|de|es|ru]
+argument-hint: <file-path> [--translate] [--target-lang zh|en|ja|ko|fr|de|es|ru|pt]
 allowed-tools: Bash, Read, Write, mcp__kolmopdf__kolmopdf_parse_pdf, mcp__kolmopdf__kolmopdf_estimate_cost, mcp__kolmopdf__kolmopdf_check_balance
 ---
 

@@ -27,6 +27,7 @@ export interface ParseForm {
 }
 
 export interface TranslateForm {
+  upload_id?: string;
   source_language?: string;
   target_language?: string;
   layout_modes?: Array<"translated_only" | "side_by_side">;
@@ -35,6 +36,7 @@ export interface TranslateForm {
 }
 
 export interface ConvertForm {
+  upload_id?: string;
   target_format?: string;
 }
 
@@ -129,6 +131,10 @@ export class KolmoPdfClient {
     const res = init.body instanceof FormData
       ? await uploadJob(url, init.body, init.headers as Record<string,string>, this.uploadTimeoutMs)
       : await fetch(url, init);
+    const uploadId = init.body instanceof FormData && (res.status >= 500 || res.status === 408)
+      ? (init.headers as Record<string, string>)["Idempotency-Key"]
+      : undefined;
+    const resume = uploadId ? ` Retry the same input with upload_id=${uploadId}.` : "";
     let body: Record<string, unknown> = {};
     const text = await res.text();
     try {
@@ -136,7 +142,7 @@ export class KolmoPdfClient {
     } catch {
       if (!res.ok) {
         throw new KolmoPdfError("api_task_error", {
-          message: `HTTP ${res.status}: non-JSON body`,
+          message: `HTTP ${res.status}: non-JSON body${resume}`,
           httpStatus: res.status,
         });
       }
@@ -148,7 +154,9 @@ export class KolmoPdfClient {
       throw errorFromApiBody(
         {
           error_code: (body.error_code as string) || errObj?.code,
-          message: (body.message as string) || errObj?.message,
+          message: resume
+              ? `${body.message || errObj?.message || `HTTP ${res.status}`}${resume}`
+              : (body.message as string) || errObj?.message,
           points_required: body.points_required as number | undefined,
           current_points: body.current_points as number | undefined,
         },
@@ -232,7 +240,7 @@ export class KolmoPdfClient {
 
     const body = await this.jsonRequest(`${this.jobsBase}/translate-pdf`, {
       method: "POST",
-      headers: { ...this.headers(), "Idempotency-Key": randomUUID() },
+      headers: { ...this.headers(), "Idempotency-Key": form.upload_id || randomUUID() },
       body: fd,
       signal: AbortSignal.timeout(this.uploadTimeoutMs),
     });
@@ -245,7 +253,7 @@ export class KolmoPdfClient {
 
     const body = await this.jsonRequest(`${this.jobsBase}/convert`, {
       method: "POST",
-      headers: { ...this.headers(), "Idempotency-Key": randomUUID() },
+      headers: { ...this.headers(), "Idempotency-Key": form.upload_id || randomUUID() },
       body: fd,
       signal: AbortSignal.timeout(this.uploadTimeoutMs),
     });

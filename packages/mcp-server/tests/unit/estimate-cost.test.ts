@@ -22,7 +22,7 @@ describe("buildRecommendation", () => {
   });
   it("includes the top-up URL and shortfall when short", () => {
     const rec = buildRecommendation(195);
-    expect(rec).toContain("subscription");
+    expect(rec).toContain("https://www.kolmopdf.com/credits");
     expect(rec).toContain("195");
   });
 });

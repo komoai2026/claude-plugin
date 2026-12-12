@@ -20,7 +20,7 @@ export const parsePdfDescription =
 
 export const parsePdfInputSchema = z.object({
   file_path: z.string().describe("Absolute or cwd-relative path to a local PDF file."),
-  upload_id: z.string().uuid().optional().describe('Resume a previous interrupted upload ID.'),
+  upload_id: z.string().uuid().optional().describe("Reuse the upload ID for the same file and options after interruption."),
   table_mode: z.enum(["markdown", "image"]).optional(),
   formula_format: z.enum(["dollar", "bracket"]).optional(),
   enable_translation: z.boolean().optional(),

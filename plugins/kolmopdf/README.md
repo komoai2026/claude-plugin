@@ -33,6 +33,7 @@ Supports PDF conversion, translation, reading, summaries, analysis, and Q&A. See
 | `kolmopdf_convert_markdown` | Markdown → DOCX / HTML / PDF / LaTeX |
 | `kolmopdf_estimate_cost` | Pre-flight credit estimate |
 | `kolmopdf_check_balance` | Current credit balance |
+| `kolmopdf_get_task_status` | Check a submitted job by ID |
 
 ## License
 

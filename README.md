@@ -1,4 +1,4 @@
-# KolmoPDF for Claude Code
+# KolmoPDF plugin, Skill and MCP server
 
 [![npm version](https://img.shields.io/npm/v/@kolmopdf/mcp-server)](https://www.npmjs.com/package/@kolmopdf/mcp-server)
 [![GitHub release](https://img.shields.io/github/v/release/komoai2026/claude-plugin)](https://github.com/komoai2026/claude-plugin/releases)
@@ -25,7 +25,7 @@ claude
 
 On macOS, a variable exported in Terminal is inherited only by apps started from that shell. IDE and Claude Desktop sessions launched from Finder/Dock need the key in their private MCP settings or launch environment. If a GUI client cannot find `npx`, run `command -v npx` and use that absolute path in its MCP config.
 
-Other clients and platform-specific setup: see [`doc/plan/TESTING_AND_USAGE.md`](doc/plan/TESTING_AND_USAGE.md) §2.
+[Client setup and troubleshooting](doc/plan/TESTING_AND_USAGE.md)
 
 The standalone skill is also available from [`komoai2026/kolmopdf-skill`](https://github.com/komoai2026/kolmopdf-skill).
 
@@ -52,6 +52,7 @@ Configure `KOLMOPDF_API_KEY` in the agent's launch environment. The standalone s
 | `kolmopdf_convert_markdown` | Markdown → DOCX / HTML / PDF / LaTeX |
 | `kolmopdf_estimate_cost` | Pre-flight credit estimate |
 | `kolmopdf_check_balance` | Current credit balance |
+| `kolmopdf_get_task_status` | Check a submitted job by ID |
 
 ## Requirements
 
@@ -68,7 +69,9 @@ Configure `KOLMOPDF_API_KEY` in the agent's launch environment. The standalone s
 | `plugins/kolmopdf` | Claude Code plugin (skill, commands, manifest) |
 | `.claude-plugin/marketplace.json` | Marketplace entry |
 | `codex-skill/kolmopdf` | Codex CLI / Cursor skill mirror |
-| `doc/` | Project plans and archived legacy API guides; use the [current Jobs API guide](https://www.kolmopdf.com/api-docs) for new integrations |
+| `doc/` | [Development](doc/plan/DEVELOPMENT.md), [routing](doc/ROUTING.md) and [distribution](doc/plan/DISTRIBUTION.md) |
+
+For direct integrations, see the [Jobs API guide](https://www.kolmopdf.com/api-docs).
 
 ## Development
 

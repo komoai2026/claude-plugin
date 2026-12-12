@@ -20,6 +20,7 @@ export const convertInputSchema = z.object({
   file_path: z
     .string()
     .describe("Path to a .md/.markdown file or .zip containing markdown + images."),
+  upload_id: z.string().uuid().optional().describe("Reuse the upload ID for the same file and options after interruption."),
   target_format: z.enum(["word", "docx", "html", "pdf", "latex", "tex"]).optional().default("word"),
   output_subdir: z.string().optional(),
 });
@@ -95,6 +96,7 @@ export async function convertHandler(
   const submitResult = await client.convert(
     fileBuffer,
     {
+      upload_id: args.upload_id,
       target_format: args.target_format,
     },
     filename,

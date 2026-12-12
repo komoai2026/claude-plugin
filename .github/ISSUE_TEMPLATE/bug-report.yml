@@ -6,8 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please fill in the minimal diagnostic info below (TESTING_AND_USAGE.md §9).
-        Do NOT paste your API key. Use support@kolmopdf.com for secret-bearing reports.
+        Include the client and platform details below. Omit keys, private documents and signed URLs.
   - type: input
     id: client-version
     attributes:

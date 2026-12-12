@@ -1,10 +1,5 @@
 /**
- * @kolmopdf/mcp-server — stdio MCP server bootstrap (DEVELOPMENT.md §5.2).
- *
- * - Registers over the stdio transport.
- * - Does NOT validate the API key at startup; the key is read lazily so the
- *   server boots even with no network / no key. The first authenticated tool
- *   call surfaces a missing key as an MCP error (invalid_api_key).
+ * Register the KolmoPDF tools over stdio. Tool discovery works without a key.
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -72,7 +67,7 @@ function buildContext(): ToolContext {
   };
 }
 
-/** Wrap a typed handler so all thrown errors become MCP error results (§5.13). */
+/** Wrap a typed handler so all thrown errors become MCP error results. */
 function guard<A>(
   handler: (args: A, ctx: ToolContext) => Promise<McpSuccessResult>,
 ): (args: unknown) => Promise<CallToolResult> {
@@ -123,7 +118,7 @@ export function createServer(): McpServer {
 }
 
 async function main(): Promise<void> {
-  // Surface --version without booting the transport (TESTING_AND_USAGE.md §9).
+  // Report the package version without opening stdio.
   if (process.argv.includes("--version") || process.argv.includes("-v")) {
     process.stdout.write(`${VERSION}\n`);
     return;

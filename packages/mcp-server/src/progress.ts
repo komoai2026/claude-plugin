@@ -1,6 +1,4 @@
 /**
- * MCP progress-notification helper (DEVELOPMENT.md §5.11).
- *
  * `progress` must be monotonically increasing; `total` is omitted because the
  * API does not provide a precise percentage.
  */

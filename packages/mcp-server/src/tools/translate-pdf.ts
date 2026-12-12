@@ -19,6 +19,7 @@ export const translatePdfDescription =
 
 export const translatePdfInputSchema = z.object({
   file_path: z.string(),
+  upload_id: z.string().uuid().optional().describe("Reuse the upload ID for the same file and options after interruption."),
   source_language: z.string().optional().default("en"),
   target_language: z.string().optional().default("zh"),
   layout_modes: z
@@ -67,6 +68,7 @@ export async function translatePdfHandler(
   const submitResult = await client.translatePdf(
     fileBuffer,
     {
+      upload_id: args.upload_id,
       source_language: args.source_language,
       target_language: args.target_language,
       layout_modes: args.layout_modes,

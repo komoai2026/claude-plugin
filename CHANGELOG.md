@@ -6,6 +6,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.6] — 2026-12-12
+
+- Accept `upload_id` on all three MCP processing tools. Use the original UUID to resume an interrupted upload with the same inputs.
+- Include the submission ID in transient HTTP error messages and the task ID in polling timeouts.
+- Link credit shortfalls to one-time purchases and document task status, Portuguese translation and DOCX downloads.
+
 ## [1.2.5] — 2026-11-19
 
 - Resume large Job uploads at the last confirmed block, and replay a submission with the same upload ID without creating another job.

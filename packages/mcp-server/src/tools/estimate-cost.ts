@@ -48,7 +48,7 @@ export function estimateCredits(operation: Operation, pages: number): number {
 
 export function buildRecommendation(shortfall: number): string {
   return shortfall > 0
-    ? `Need top-up at https://www.kolmopdf.com/subscription (short by ${shortfall} credits).`
+    ? `Need top-up at https://www.kolmopdf.com/credits (short by ${shortfall} credits).`
     : "Sufficient";
 }
 
